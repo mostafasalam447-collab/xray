@@ -1,0 +1,468 @@
+Enter<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Final Exam Quiz — X-Ray & Radiology</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0a1628;--teal:#0e7490;--teal-light:#22d3ee;--red:#ef4444;--green:#10b981;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'DM Sans',sans-serif;background:var(--navy);min-height:100vh;overflow-x:hidden;padding-bottom:80px;}
+.bg-orbs{position:fixed;inset:0;pointer-events:none;z-index:0;}
+.orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.18;animation:drift 12s ease-in-out infinite alternate;}
+.orb1{width:500px;height:500px;background:#0e7490;top:-100px;left:-100px;}
+.orb2{width:400px;height:400px;background:#0f766e;top:40%;right:-80px;animation-delay:3s;}
+.orb3{width:300px;height:300px;background:#1d4ed8;bottom:10%;left:20%;animation-delay:6s;}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(30px,40px) scale(1.08)}}
+.sticky{position:fixed;top:0;left:0;right:0;z-index:999;background:rgba(10,22,40,.92);backdrop-filter:blur(16px);border-bottom:1px solid rgba(14,116,144,.3);padding:10px 20px;}
+.sticky-inner{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.pill{padding:5px 14px;border-radius:20px;font-size:.8em;font-weight:600;white-space:nowrap;}
+.pill-q{background:rgba(255,255,255,.1);color:#e2e8f0;border:1px solid rgba(255,255,255,.2);}
+.pill-c{background:rgba(16,185,129,.2);color:#6ee7b7;border:1px solid #10b981;}
+.pill-w{background:rgba(239,68,68,.2);color:#fca5a5;border:1px solid #ef4444;}
+.pill-p{background:rgba(245,158,11,.2);color:#fcd34d;border:1px solid #f59e0b;}
+.prog-wrap{flex:1;background:rgba(255,255,255,.1);border-radius:8px;height:6px;min-width:60px;overflow:hidden;}
+.prog-fill{background:linear-gradient(90deg,var(--teal),var(--teal-light));height:100%;border-radius:8px;transition:width .5s;}
+#startScreen{position:relative;z-index:1;max-width:700px;margin:60px auto 0;padding:20px;}
+.start-card{background:rgba(255,255,255,.05);backdrop-filter:blur(20px);border:1px solid rgba(14,116,144,.4);border-radius:24px;padding:44px 40px;box-shadow:0 40px 80px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.1);}
+.cross-icon{font-size:3.5em;display:block;text-align:center;margin-bottom:14px;animation:pulse-icon 3s ease-in-out infinite;}
+@keyframes pulse-icon{0%,100%{transform:scale(1);filter:drop-shadow(0 0 15px rgba(34,211,238,.4))}50%{transform:scale(1.06);filter:drop-shadow(0 0 30px rgba(34,211,238,.8))}}
+.start-card h1{font-family:'Playfair Display',serif;font-size:2.2em;font-weight:900;color:#fff;text-align:center;margin-bottom:6px;}
+.subtitle{text-align:center;color:var(--teal-light);font-size:.95em;margin-bottom:4px;opacity:.85;}
+.by-line{text-align:center;color:#94a3b8;font-size:.9em;margin-bottom:26px;letter-spacing:.04em;}
+.by-line span{color:var(--teal-light);font-weight:700;}
+.section-label{color:#94a3b8;font-size:.8em;font-weight:600;text-transform:uppercase;letter-spacing:.1em;margin-bottom:10px;}
+.filter-group{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px;}
+.filter-btn{padding:7px 16px;border-radius:20px;cursor:pointer;font-size:.85em;font-weight:500;transition:all .2s;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);color:#94a3b8;}
+.filter-btn:hover{border-color:var(--teal-light);color:var(--teal-light);background:rgba(34,211,238,.08);}
+.filter-btn.active{background:linear-gradient(135deg,rgba(14,116,144,.5),rgba(34,211,238,.2));border-color:var(--teal-light);color:var(--teal-light);box-shadow:0 0 14px rgba(34,211,238,.2);}
+.start-info{color:#64748b;font-size:.9em;text-align:center;margin-bottom:22px;}
+.start-info span{color:var(--teal-light);font-weight:700;}
+.btn-start{width:100%;padding:16px;border:none;border-radius:14px;background:linear-gradient(135deg,var(--teal),#0891b2);color:#fff;font-size:1.1em;font-weight:700;font-family:'DM Sans',sans-serif;cursor:pointer;transition:all .25s;box-shadow:0 8px 30px rgba(14,116,144,.5);}
+.btn-start:hover{transform:translateY(-3px);box-shadow:0 14px 40px rgba(14,116,144,.6);}
+#quizWrapper{display:none;padding-top:75px;position:relative;z-index:1;}
+.sec-hdr{max-width:860px;margin:30px auto 4px;padding:0 18px;display:flex;align-items:center;gap:14px;}
+.sec-hdr .line{flex:1;height:1px;background:linear-gradient(90deg,rgba(14,116,144,.5),transparent);}
+.sec-hdr .line.r{background:linear-gradient(270deg,rgba(14,116,144,.5),transparent);}
+.sec-hdr .lbl{color:var(--teal-light);font-size:.78em;font-weight:700;text-transform:uppercase;letter-spacing:.1em;white-space:nowrap;background:rgba(14,116,144,.2);border:1px solid rgba(14,116,144,.4);padding:4px 14px;border-radius:20px;}
+.q-card{max-width:860px;margin:16px auto;padding:26px 30px;background:rgba(255,255,255,.97);border-radius:20px;box-shadow:0 8px 40px rgba(0,0,0,.3);border-left:5px solid rgba(14,116,144,.3);transition:border-color .35s;animation:slideIn .3s ease both;}
+@keyframes slideIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.q-card.answered-correct{border-left-color:var(--green);}
+.q-card.answered-wrong{border-left-color:var(--red);}
+.q-header{display:flex;align-items:center;gap:10px;margin-bottom:14px;}
+.q-num{background:linear-gradient(135deg,var(--teal),#0891b2);color:#fff;min-width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85em;flex-shrink:0;}
+.cat-tag{background:linear-gradient(135deg,#0e7490,#0891b2);color:#fff;padding:3px 12px;border-radius:20px;font-size:.72em;font-weight:600;}
+.q-text{font-size:1.05em;font-weight:600;color:#0f172a;line-height:1.6;margin-bottom:16px;}
+.opts{display:flex;flex-direction:column;gap:9px;}
+.opt{padding:12px 18px;border:2px solid #e2e8f0;border-radius:12px;cursor:pointer;font-size:.95em;text-align:left;background:#fff;color:#334155;transition:all .18s;font-family:'DM Sans',sans-serif;display:flex;align-items:center;gap:10px;}
+.opt::before{content:attr(data-letter);width:28px;height:28px;border-radius:50%;background:#f1f5f9;border:2px solid #cbd5e1;display:flex;align-items:center;justify-content:center;font-size:.8em;font-weight:700;color:#64748b;flex-shrink:0;transition:all .18s;}
+.opt:hover:not(:disabled){border-color:var(--teal);background:#f0fdfa;transform:translateX(5px);}
+.opt:hover:not(:disabled)::before{background:var(--teal);border-color:var(--teal);color:#fff;}
+.opt.correct{border-color:var(--green);background:#f0fdf4;color:#065f46;font-weight:600;}
+.opt.correct::before{background:var(--green);border-color:var(--green);color:#fff;}
+.opt.wrong{border-color:var(--red);background:#fef2f2;color:#7f1d1d;}
+.opt.wrong::before{background:var(--red);border-color:var(--red);color:#fff;}
+.opt:disabled{cursor:default;}
+.q-feedback{margin-top:14px;padding:12px 16px;border-radius:12px;font-size:.88em;line-height:1.6;display:none;}
+.q-feedback.correct{background:#f0fdf4;border-left:4px solid var(--green);color:#065f46;}
+.q-feedback.wrong{background:#fef2f2;border-left:4px solid var(--red);color:#7f1d1d;}
+.submit-wrap{max-width:860px;margin:26px auto;text-align:center;padding:0 20px;}
+.btn-submit{padding:16px 70px;border:none;border-radius:14px;background:linear-gradient(135deg,var(--teal),#0891b2);color:#fff;font-size:1.1em;font-weight:700;font-family:'DM Sans',sans-serif;cursor:pointer;transition:all .2s;box-shadow:0 8px 30px rgba(14,116,144,.5);}
+.btn-submit:hover{transform:translateY(-3px);}
+.btn-submit:disabled{opacity:.4;cursor:not-allowed;transform:none;}
+#resultsBox{max-width:860px;margin:24px auto;padding:40px;background:rgba(255,255,255,.97);border-radius:24px;text-align:center;display:none;box-shadow:0 30px 80px rgba(0,0,0,.4);}
+#resultsBox h2{font-family:'Playfair Display',serif;color:var(--navy);font-size:2em;margin-bottom:8px;}
+.score-ring{width:160px;height:160px;margin:20px auto;position:relative;}
+.score-ring svg{transform:rotate(-90deg);}
+.ring-bg{fill:none;stroke:#e2e8f0;stroke-width:12;}
+.ring-fg{fill:none;stroke:url(#rg);stroke-width:12;stroke-linecap:round;transition:stroke-dashoffset 1s cubic-bezier(.4,0,.2,1);}
+.score-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.score-center .big{font-size:2.4em;font-weight:900;color:var(--navy);font-family:'Playfair Display',serif;}
+.score-center .small{font-size:.8em;color:#64748b;}
+.result-msg{font-size:1.05em;color:#475569;margin:10px 0 24px;}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px;}
+.stat-card{border-radius:16px;padding:16px 10px;}
+.stat-card.c{background:#f0fdf4;border:2px solid #10b981;}
+.stat-card.w{background:#fef2f2;border:2px solid #ef4444;}
+.stat-card.p{background:#fffbeb;border:2px solid #f59e0b;}
+.stat-card .num{font-size:2em;font-weight:900;font-family:'Playfair Display',serif;}
+.stat-card.c .num{color:#10b981;}.stat-card.w .num{color:#ef4444;}.stat-card.p .num{color:#f59e0b;}
+.stat-card .lbl{font-size:.8em;color:#64748b;margin-top:4px;}
+.btn-re,.btn-home{width:100%;padding:14px;border:none;border-radius:14px;font-size:1.05em;font-weight:700;font-family:'DM Sans',sans-serif;cursor:pointer;margin-bottom:10px;transition:all .2s;}
+.btn-re{background:linear-gradient(135deg,var(--teal),#0891b2);color:#fff;}
+.btn-home{background:#f1f5f9;color:#475569;}
+.btn-re:hover{transform:translateY(-2px);}.btn-home:hover{background:#e2e8f0;}
+.review-section{text-align:left;margin-top:24px;}
+.review-section h3{color:var(--navy);font-size:1.1em;margin-bottom:14px;font-family:'Playfair Display',serif;}
+.rev-item{padding:14px 16px;border-radius:12px;margin-bottom:10px;font-size:.88em;line-height:1.6;}
+.rev-item.wrong{background:#fef2f2;border-left:4px solid var(--red);}
+.rev-item .rt{font-weight:700;margin-bottom:5px;color:#1e293b;}
+.rev-item .exp{color:#64748b;font-size:.9em;margin-top:5px;}
+@media(max-width:600px){.start-card{padding:28px 20px}.start-card h1{font-size:1.7em}.q-card{padding:18px 14px;margin:12px 10px}#resultsBox{padding:24px 16px}}
+</style>
+</head>
+<body>
+<div class="bg-orbs"><div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div></div>
+
+<div class="sticky" id="stickyBar" style="display:none">
+  <div class="sticky-inner">
+    <div class="pill pill-q" id="sNum">0/0</div>
+    <div class="pill pill-c" id="sC">✅ 0</div>
+    <div class="pill pill-w" id="sW">❌ 0</div>
+    <div class="pill pill-p" id="sP">📊 0%</div>
+    <div class="prog-wrap"><div class="prog-fill" id="sFill" style="width:0%"></div></div>
+  </div>
+</div>
+
+<div id="startScreen">
+  <div class="start-card">
+    <span class="cross-icon">🩻</span>
+    <h1>Final Exam Quiz</h1>
+    <p class="subtitle">X-Ray & Radiology · Anatomy · Image Interpretation</p>
+    <p class="by-line"><span>𝑫𝑹. 𝑾𝑨𝑳𝑬𝑬𝑫 𝑨𝑩𝑫 𝑬𝑳 𝑮𝑯𝑨𝑵𝒀</span></p>
+<p class="by-line"><span>𝑩𝒀 𝑴𝑶𝑺𝑻𝑨𝑭𝑨 𝑺𝑨𝑳𝑳𝑨𝑴</span></p>
+
+    <p class="section-label">اختر الموضوع</p>
+    <div class="filter-group">
+      <button class="filter-btn active" onclick="selCat('all',this)">📚 الكل</button>
+      <button class="filter-btn" onclick="selCat('xray',this)">🩻 X-Ray Basics</button>
+      <button class="filter-btn" onclick="selCat('upper',this)">💪 Upper Limb</button>
+      <button class="filter-btn" onclick="selCat('spine',this)">🦴 Spine & Ribs</button>
+      <button class="filter-btn" onclick="selCat('lower',this)">🦵 Lower Limb</button>
+      <button class="filter-btn" onclick="selCat('anatomy',this)">🔬 Anatomy</button>
+    </div>
+    <p class="start-info">عدد أسئلة: <span id="qCount">70 MCQ + 30 T/F</span></p>
+    <button class="btn-start" onclick="startQuiz()">ابدأ الاختبار ▶</button>
+  </div>
+</div>
+
+<div id="quizWrapper">
+  <div id="cardsContainer"></div>
+  <div class="submit-wrap">
+    <button class="btn-submit" id="submitBtn" onclick="showResults()" disabled>عرض النتيجة 🎯</button>
+  </div>
+  <div id="resultsBox">
+    <h2>🎉 انتهى الاختبار!</h2>
+    <div class="score-ring">
+      <svg width="160" height="160" viewBox="0 0 160 160">
+        <defs><linearGradient id="rg" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#0e7490"/><stop offset="100%" stop-color="#22d3ee"/></linearGradient></defs>
+        <circle class="ring-bg" cx="80" cy="80" r="64"/>
+        <circle class="ring-fg" id="ringFg" cx="80" cy="80" r="64" stroke-dasharray="402" stroke-dashoffset="402"/>
+      </svg>
+      <div class="score-center"><span class="big" id="rScore">0</span><span class="small">من <span id="rTotal">0</span></span></div>
+    </div>
+    <div class="result-msg" id="rMsg"></div>
+    <div class="stats-grid">
+      <div class="stat-card c"><div class="num" id="rC">0</div><div class="lbl">✅ صح</div></div>
+      <div class="stat-card w"><div class="num" id="rW">0</div><div class="lbl">❌ غلط</div></div>
+      <div class="stat-card p"><div class="num" id="rP">0%</div><div class="lbl">📊 النسبة</div></div>
+    </div>
+    <button class="btn-re" onclick="startQuiz()">🔄 إعادة الاختبار</button>
+    <button class="btn-home" onclick="goHome()">🏠 الرئيسية</button>
+    <div class="review-section" id="reviewDiv"></div>
+  </div>
+</div>
+
+<script>
+const L=['A','B','C','D'];
+const CATS={xray:'🩻 X-Ray Basics',upper:'💪 Upper Limb',spine:'🦴 Spine & Ribs',lower:'🦵 Lower Limb',anatomy:'🔬 Anatomy'};
+const ORDER=['xray','upper','spine','lower','anatomy'];
+
+const ALL=[
+// X-Ray Basics
+{n:1,cat:'xray',q:"What year was X-Ray discovered:",opts:["1885-86","1895-96","1995-96","1905-06"],c:1,exp:"X-Ray was discovered in 1895-96 by Wilhelm Röntgen."},
+{n:2,cat:'xray',q:"Which of the following is a component of an X-Ray machine:",opts:["Control unit","Generator","Tube","All of the above"],c:3,exp:"An X-Ray machine consists of a control unit, generator, and tube — all of the above."},
+{n:3,cat:'xray',q:"In an X-Ray tube electrons move from:",opts:["Cathode to anode","Anode to cathode","Cathode to patient","Anode to patient"],c:0,exp:"Electrons move from cathode (negative) to anode (positive) in an X-Ray tube."},
+{n:4,cat:'xray',q:"Which of the following is not used in an X-Ray machine cooling system:",opts:["Cool air","Water","Ice","Oil"],c:2,exp:"Ice is not used in X-Ray machine cooling systems. Cool air, water, and oil are used."},
+{n:5,cat:'xray',q:"The main view for chest x-ray is:",opts:["AP view","PA view","Lateral view","Oblique view"],c:1,exp:"PA (Posterior-Anterior) view is the standard/main view for chest X-ray."},
+{n:6,cat:'xray',q:"During a normal chest X-ray situation, a patient is advised to:",opts:["Hold inspiration","Hold expiration","Lower his chin","Lie down in supine position"],c:0,exp:"The patient is asked to hold full inspiration (breathe in and hold) during chest X-ray to fully expand the lungs."},
+{n:7,cat:'xray',q:"During a chest X-Ray, any fluid or blood accumulating in the lungs (Pleural space) will be seen in the:",opts:["Trachea","Aorta","Costophrenic Angle","None of the above"],c:2,exp:"Fluid/blood in the pleural space is seen at the Costophrenic Angle (the angle between the diaphragm and chest wall)."},
+// Upper Limb
+{n:8,cat:'upper',q:"Image A shows x-ray of:",opts:["Right Shoulder AP view","Right Shoulder PA view","Right Arm AP view","Right Arm PA view"],c:0,exp:"Image A shows a Right Shoulder AP (Anteroposterior) view."},
+{n:9,cat:'upper',q:"Main parts of the scanned humerus are:",opts:["Head, glenoid, clavicle","Head, neck, shaft","Head, scapula, clavicle","Head, acromion, clavicle"],c:1,exp:"The main parts of the humerus are: Head, Neck, and Shaft."},
+{n:10,cat:'upper',q:"Glenoid is part of the:",opts:["Scapula","Humerus","Clavicle","Chest"],c:0,exp:"The glenoid (glenoid fossa/cavity) is part of the Scapula and forms the socket of the shoulder joint."},
+{n:11,cat:'upper',q:"Arrow No. 1 marks:",opts:["Humerus","Scapula","Clavicle","Ribs"],c:2,exp:"Arrow No. 1 marks the Clavicle (collar bone)."},
+{n:12,cat:'upper',q:"Arrow No. 2 marks:",opts:["Clavicle","Humerus","Ribs","Scapula"],c:3,exp:"Arrow No. 2 marks the Scapula (shoulder blade)."},
+{n:13,cat:'upper',q:"During X-Ray Arm, it is important to show:",opts:["Shoulder joint","Elbow joint","Shoulder & elbow joints","Elbow & wrist joints"],c:2,exp:"During X-Ray of the arm (humerus), it is important to show both the shoulder joint (proximal) and elbow joint (distal)."},
+{n:14,cat:'upper',q:"Number of hand phalanges:",opts:["15","14","8","5"],c:1,exp:"The hand has 14 phalanges: 2 for the thumb + 3 for each of the 4 fingers = 14."},
+{n:15,cat:'upper',q:"Number of carpal bones:",opts:["15","14","8","5"],c:2,exp:"There are 8 carpal bones in the wrist (Scaphoid, Lunate, Triquetrum, Pisiform, Trapezium, Trapezoid, Capitate, Hamate)."},
+{n:16,cat:'upper',q:"Main view(s) for X-Ray hand are:",opts:["PA","PA & Lateral","PA & Oblique","Lateral & Oblique"],c:2,exp:"The main views for X-Ray of the hand are PA (Posteroanterior) and Oblique views."},
+{n:17,cat:'upper',q:"Arrow number 1 in image B points to:",opts:["Fracture neck humerus","Fracture elbow","Fracture shaft humerus","Shoulder Dislocation"],c:2,exp:"Arrow No. 1 points to a Fracture of the shaft of the humerus."},
+{n:18,cat:'upper',q:"Arrow number 2 in image B points to:",opts:["Humerus neck","Radius","Ulna","Medial epicondyle"],c:3,exp:"Arrow No. 2 points to the Medial epicondyle of the humerus."},
+// Spine & Ribs
+{n:19,cat:'spine',q:"Number of ribs are:",opts:["18","12","16","24"],c:3,exp:"There are 24 ribs in total — 12 pairs (12 on each side)."},
+{n:20,cat:'spine',q:"Which vertebrae are fused:",opts:["Cervical","Thoracic","Lumbar","Sacral"],c:3,exp:"The Sacral vertebrae are fused together to form the sacrum."},
+{n:21,cat:'spine',q:"Which part of the spine shows lordosis:",opts:["Cervical","Thoracic","Lumbar","Both A & C"],c:3,exp:"Lordosis (inward curve) is normally seen in both the Cervical and Lumbar regions of the spine."},
+{n:22,cat:'spine',q:"Number of Cervical, thoracic & lumbar vertebrae are:",opts:["7-10-5","8-12-6","7-12-5","8-12-5"],c:2,exp:"The spine has 7 Cervical, 12 Thoracic, and 5 Lumbar vertebrae."},
+{n:31,cat:'spine',q:"Normal curve for lumbar spine is:",opts:["Scoliosis","Kyphosis","Lordosis","None of the above"],c:2,exp:"The normal curve of the lumbar spine is Lordosis (concave anteriorly / inward curve)."},
+{n:32,cat:'spine',q:"Normally the sacrum joins with:",opts:["L2","L3","L4","L5"],c:3,exp:"The sacrum normally articulates with the 5th lumbar vertebra (L5) at the lumbosacral junction."},
+// Lower Limb
+{n:23,cat:'lower',q:"Which is an example of ball & socket joint:",opts:["Elbow joint","Shoulder joint","Hip joint","B & C"],c:3,exp:"Both the Shoulder joint (glenohumeral) and Hip joint (coxofemoral) are ball & socket joints."},
+{n:24,cat:'lower',q:"Head of femur articulates with the:",opts:["Acetabulum","Glenoid","Radius","Tibia & fibula"],c:0,exp:"The head of the femur articulates with the Acetabulum (a cup-shaped socket in the hip bone)."},
+{n:25,cat:'lower',q:"Arrow 1 in image C points to:",opts:["Fracture Shaft femur","Fracture neck femur","Fracture greater trochanter","Fracture Iliac bone"],c:1,exp:"Arrow 1 points to a Fracture of the neck of the femur — a common hip fracture especially in elderly."},
+{n:26,cat:'lower',q:"Arrow 2 in image C points to:",opts:["Femur head","Femur greater trochanter","Femur neck","Femur shaft"],c:1,exp:"Arrow 2 points to the Femur greater trochanter."},
+{n:27,cat:'lower',q:"Example of hinge joint is:",opts:["Elbow joint","Knee joint","Sacro-iliac joint","A & B"],c:3,exp:"Both the Elbow joint and Knee joint are hinge joints (allow flexion and extension only)."},
+{n:28,cat:'lower',q:"Main views for ankle x-ray are:",opts:["AP & Lateral","AP & Oblique","Lateral & Oblique","None of the above"],c:0,exp:"The main views for ankle X-ray are AP (Anteroposterior) and Lateral views."},
+{n:29,cat:'lower',q:"Arrow 1 in image D points to:",opts:["Calcaneal fracture","Calcaneal spur","Metatarsal bone fracture","Talus fracture"],c:1,exp:"Arrow 1 points to a Calcaneal spur (bony outgrowth from the heel bone)."},
+{n:30,cat:'lower',q:"Arrow 2 in image D points to which bones:",opts:["Tibia & Fibula","Femur","Tarsal Bone","Phalanges"],c:0,exp:"Arrow 2 points to the Tibia & Fibula (the two bones of the lower leg)."},
+// Anatomy
+{n:33,cat:'anatomy',q:"Parts of the upper limb include all except:",opts:["Humerus","Radius","Femur","Ulna"],c:2,exp:"Femur is part of the lower limb, NOT the upper limb. Upper limb includes: humerus, radius, ulna, carpal bones, metacarpals, phalanges."},
+{n:34,cat:'anatomy',q:"Parts of the lower limb include all except:",opts:["Femur","Scapula","Tibia","Fibula"],c:1,exp:"Scapula is part of the shoulder girdle (upper limb), NOT the lower limb."},
+{n:35,cat:'anatomy',q:"Hip bone is made of all except:",opts:["Iliac bone","Patella","Ischium","Pubis"],c:1,exp:"The hip bone is made of: Ilium, Ischium, and Pubis. Patella is the kneecap — a separate bone."},
+{n:36,cat:'anatomy',q:"Clavicle articulates with the:",opts:["Humerus","Ulna","Radius","Scapula"],c:3,exp:"The clavicle (collarbone) articulates with the Scapula (at the acromioclavicular joint) and the sternum."},
+{n:37,cat:'anatomy',q:"Humerus articulates with all of the following except:",opts:["Carpal bones","Ulna","Radius","Scapula"],c:0,exp:"The humerus articulates with the Scapula (shoulder), Radius and Ulna (elbow). It does NOT articulate with carpal bones."},
+{n:38,cat:'anatomy',q:"Ulna articulates with which of the following:",opts:["Carpal bones","Scapula","Clavicle","Tarsal bones"],c:0,exp:"The ulna articulates with the Carpal bones (specifically the lunate and triquetrum) at the wrist."},
+{n:39,cat:'anatomy',q:"Radius articulates with which of the following:",opts:["Scapula","Humerus","Tarsal bones","Tibia"],c:1,exp:"The radius articulates with the Humerus (at the elbow/capitulum), carpal bones, and ulna."},
+{n:40,cat:'anatomy',q:"Olecranon is part of the:",opts:["Humerus","Radius","Ulna","Femur"],c:2,exp:"The Olecranon process is the proximal projection of the Ulna — it forms the point of the elbow."},
+{n:41,cat:'anatomy',q:"Greater trochanter is part of the:",opts:["Femur","Humerus","Radius","Ulna"],c:0,exp:"The Greater trochanter is a bony prominence on the proximal Femur for muscle attachment."},
+{n:42,cat:'anatomy',q:"Medial epicondyle is part of the:",opts:["Femur","Humerus","Radius","Ulna"],c:1,exp:"The Medial epicondyle is a projection on the distal Humerus (elbow region)."},
+{n:43,cat:'anatomy',q:"Femur articulates with all of the following except:",opts:["Tarsal bones","Patella","Tibia","Hip bone"],c:0,exp:"The femur articulates with: Patella, Tibia (knee), and Hip bone (acetabulum). NOT with tarsal bones."},
+{n:44,cat:'anatomy',q:"Patella is part of the:",opts:["Hip joint","Knee joint","Sacro-iliac joint","Elbow joint"],c:1,exp:"The Patella (kneecap) is a sesamoid bone that is part of the Knee joint."},
+{n:45,cat:'anatomy',q:"Patella is seen at which part of the joint:",opts:["Medial","Lateral","Anterior","Posterior"],c:2,exp:"The Patella is located on the Anterior (front) surface of the knee joint."},
+{n:46,cat:'anatomy',q:"In the leg, fibula is seen in which position in relation to the tibia:",opts:["Medial","Lateral","Anterior","Posterior"],c:1,exp:"The Fibula is located Lateral to the Tibia in the leg."},
+{n:47,cat:'anatomy',q:"In the forearm, ulna is seen in which position in relation to the radius:",opts:["Anterior","Posterior","Medial","Lateral"],c:2,exp:"The Ulna is on the Medial side (little finger side) of the forearm, while radius is lateral."},
+{n:48,cat:'anatomy',q:"Which is more distal:",opts:["Hip bone","Femur","Tibia","Tarsal bones"],c:3,exp:"Tarsal bones (foot bones) are the most distal of the listed options."},
+{n:49,cat:'anatomy',q:"Which is more proximal:",opts:["Hip bone","Femur","Tibia","Tarsal bones"],c:0,exp:"The Hip bone is the most proximal — closest to the center/trunk of the body."},
+{n:50,cat:'anatomy',q:"Which is more distal:",opts:["Humerus","Carpal bones","Metacarpal bones","Phalanges"],c:3,exp:"Phalanges (finger bones) are the most distal bones of the upper limb."},
+{n:51,cat:'anatomy',q:"Which is more proximal:",opts:["Head of humerus","Neck of humerus","Shaft of humerus","Medial epicondyle of humerus"],c:0,exp:"The Head of the humerus is the most proximal part — it articulates with the glenoid of the scapula."},
+{n:52,cat:'anatomy',q:"All these bones can have heads except:",opts:["Ulna","Radius","Humerus","Femur"],c:0,exp:"The Ulna does not have a 'head' in the traditional anatomical sense at its proximal end — it has the Olecranon. (Radius, Humerus, and Femur all have heads.)"},
+{n:53,cat:'anatomy',q:"The largest bone in the foot is called:",opts:["Talus","Calcaneus","Metatarsal bone","Big toe"],c:1,exp:"The Calcaneus (heel bone) is the largest bone in the foot."},
+{n:54,cat:'anatomy',q:"The most distal part of the tibia is called the:",opts:["Lateral malleolus","Medial malleolus","Olecranon","Styloid process"],c:1,exp:"The Medial malleolus is the distal projection of the Tibia forming the inner ankle bump."},
+{n:55,cat:'anatomy',q:"The most distal part of the fibula is called the:",opts:["Lateral malleolus","Medial malleolus","Olecranon","Styloid process"],c:0,exp:"The Lateral malleolus is the distal end of the Fibula forming the outer ankle bump."},
+{n:56,cat:'anatomy',q:"In the leg, tibia is seen in which position in relation to the fibula:",opts:["Medial","Lateral","Anterior","Posterior"],c:0,exp:"The Tibia is on the Medial side of the leg (larger, weight-bearing bone on the inner side)."},
+{n:57,cat:'anatomy',q:"The clavicle articulates with the:",opts:["Humerus","Acromion process of the scapula","Glenoid process of the scapula","Radius"],c:1,exp:"The clavicle articulates with the Acromion process of the scapula (acromioclavicular joint) and with the sternum."},
+{n:58,cat:'anatomy',q:"Kyphosis is seen:",opts:["Cervical","Dorsal / thoracic","Lumbar","Cervical and lumbar"],c:1,exp:"Kyphosis (outward/convex curve) is the normal curve seen in the Dorsal/Thoracic spine."},
+{n:59,cat:'anatomy',q:"Hip replacement / prosthesis involves:",opts:["The tibia","The fibula","The femoral condyles","The femoral head and neck"],c:3,exp:"Hip replacement (arthroplasty) involves replacing the Femoral head and neck along with the acetabulum."},
+{n:60,cat:'anatomy',q:"Greater trochanter fracture occurs in the:",opts:["Tibia","Fibula","Femur","Patella"],c:2,exp:"The Greater trochanter is part of the Femur — so greater trochanter fractures occur in the femur."},
+{n:61,cat:'anatomy',q:"The most distal part of the ulna is called the:",opts:["Lateral malleolus","Medial malleolus","Olecranon","Styloid process"],c:3,exp:"The Styloid process is the distal projection of the Ulna at the wrist."},
+{n:62,cat:'anatomy',q:"Normal human skeleton has:",opts:["16 carpal bones & 16 tarsal bones","14 carpal bones & 14 tarsal bones","16 carpal bones & 14 tarsal bones","14 carpal bones & 16 tarsal bones"],c:2,exp:"The normal skeleton has 16 carpal bones (8 per wrist × 2) and 14 tarsal bones (7 per foot × 2). Wait — per hand: 8 carpals; per foot: 7 tarsals. Total both hands: 16 carpal bones. Total both feet: 14 tarsal bones."},
+{n:63,cat:'anatomy',q:"Normal human hand has:",opts:["4 metacarpal bones","5 metacarpal bones","6 metacarpal bones","7 metacarpal bones"],c:1,exp:"The normal human hand has 5 metacarpal bones (one for each finger/thumb)."},
+{n:64,cat:'anatomy',q:"Normal human hand and foot each has:",opts:["12 phalanges","13 phalanges","14 phalanges","15 phalanges"],c:2,exp:"Both the hand and foot each have 14 phalanges: 2 for the thumb/big toe + 3 for each of the other 4 digits."},
+{n:65,cat:'anatomy',q:"Normal human foot has:",opts:["4 metatarsal bones","5 metatarsal bones","6 metatarsal bones","7 metatarsal bones"],c:1,exp:"The normal human foot has 5 metatarsal bones."},
+{n:66,cat:'anatomy',q:"The sacrum articulates with:",opts:["Femur","Tibia","Iliac bone","Tibia"],c:2,exp:"The sacrum articulates with the Iliac bone (forming the sacroiliac joint) on both sides, and with L5 above."},
+{n:67,cat:'anatomy',q:"The Hip bone articulates with:",opts:["Femur and tibia","Sacrum and tibia","Tibia and fibula","Femur and sacrum"],c:3,exp:"The Hip bone (os coxae) articulates with the Femur (at acetabulum) and the Sacrum (at sacroiliac joint)."},
+{n:68,cat:'anatomy',q:"Patella is anterior to the:",opts:["Tibia","Fibula","Humerus","Femur"],c:3,exp:"The Patella sits anterior to the Femur (in the intercondylar groove), protecting the knee joint."},
+{n:69,cat:'anatomy',q:"Olecranon articulates with:",opts:["Tibia","Fibula","Humerus","Scapula"],c:2,exp:"The Olecranon (proximal ulna) articulates with the olecranon fossa of the Humerus at the elbow."},
+{n:70,cat:'anatomy',q:"Scapula articulates with:",opts:["Humerus and ulna","Humerus and fibula","Humerus and clavicle","Fibula and ulna"],c:2,exp:"The Scapula articulates with the Humerus (glenohumeral/shoulder joint) and the Clavicle (acromioclavicular joint)."},
+];
+
+const TF={
+  xray:{title:'🩻 X-Ray Basics',rows:[
+    {s:"X-ray finger needs a higher kV than x-ray hip.",a:false},
+    {s:"All x-rays should be done with a cassette & bucky.",a:false},
+    {s:"Chest AP view can be used for patients in the ICU & children.",a:true},
+    {s:"During chest x-ray a normal trachea is seen either on the right or left.",a:false},
+    {s:"A nurse should always be present with the technical radiologist during examination of children & female patients.",a:true},
+  ]},
+  upper:{title:'💪 Upper Limb',rows:[
+    {s:"X-ray hand PA view is used for determining bone age.",a:true},
+    {s:"The site and exact number of a fractured metacarpal bone can always be seen on lateral view.",a:false},
+    {s:"Olecranon process is seen in proximal radius.",a:false},
+    {s:"In shoulder dislocation, there are no bone fractures in the scapula or humerus.",a:true},
+    {s:"Number of phalanges are the same in the hand and foot.",a:true},
+    {s:"All fingers have the same number of phalanges.",a:false},
+    {s:"The big toe has 3 phalanges.",a:false},
+    {s:"The number of carpal bones and tarsal bones are the same.",a:false},
+  ]},
+  spine:{title:'🦴 Spine & Ribs',rows:[
+    {s:"Scoliosis is an abnormal spine curve.",a:true},
+    {s:"The first rib starts at the last cervical vertebra.",a:false},
+    {s:"In degenerative changes of the spine, disc spaces are narrow.",a:true},
+    {s:"Cervical rib is a normal finding.",a:false},
+    {s:"The last part of the spine is called the sacrum.",a:false},
+    {s:"Narrowed disc spaces are more common in the lumbar spine than the dorsal spine.",a:true},
+  ]},
+  lower:{title:'🦵 Lower Limb',rows:[
+    {s:"Flat foot & calcaneal spur can be seen on AP view.",a:false},
+    {s:"Skyline view is used for imaging of the patella.",a:true},
+    {s:"Frog lateral view is used for the hip joint.",a:true},
+    {s:"Best view for calcaneal spur is lateral.",a:true},
+    {s:"The medial malleolus is seen in fibula.",a:false},
+    {s:"The greater trochanter is seen in the tibia.",a:false},
+    {s:"The tibia is larger than the fibula.",a:true},
+    {s:"The longest bone in the lower limb is the femur.",a:true},
+  ]},
+  anatomy:{title:'🔬 Anatomy',rows:[
+    {s:"Hip bone is made up of 2 bones.",a:false},
+    {s:"The big toe is seen on the lateral side of the foot.",a:false},
+    {s:"Acetabulum is part of the scapula.",a:false},
+    {s:"The number of carpal bones and tarsal bones are the same.",a:false},
+  ]},
+};
+
+let curCat='all', questions=[], answered=0, score=0, wrong=0;
+let tfQuestions=[], totalQ=0;
+
+function selCat(cat,btn){
+  curCat=cat;
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const mcqN=cat==='all'?ALL.length:ALL.filter(q=>q.cat===cat).length;
+  let tfN=0;
+  const cats=cat==='all'?ORDER:[cat];
+  cats.forEach(c=>{if(TF[c])tfN+=TF[c].rows.length;});
+  document.getElementById('qCount').textContent=mcqN+' MCQ + '+tfN+' T/F';
+}
+
+function startQuiz(){
+  questions=curCat==='all'?[...ALL]:ALL.filter(q=>q.cat===curCat);
+  answered=0;score=0;wrong=0;tfQuestions=[];totalQ=0;
+  document.getElementById('startScreen').style.display='none';
+  document.getElementById('resultsBox').style.display='none';
+  document.getElementById('quizWrapper').style.display='block';
+  document.getElementById('stickyBar').style.display='block';
+  renderCards();
+}
+
+function mkHdr(txt){
+  const d=document.createElement('div');d.className='sec-hdr';
+  d.innerHTML='<div class="line"></div><div class="lbl">'+txt+'</div><div class="line r"></div>';
+  return d;
+}
+
+function buildTFQuestions(cats){
+  tfQuestions=[];
+  cats.forEach(cat=>{
+    const d=TF[cat];if(!d)return;
+    d.rows.forEach((r,ri)=>{
+      tfQuestions.push({cat:cat,catTitle:d.title,idx:ri,stmt:r.s,ans:r.a});
+    });
+  });
+}
+
+function renderCards(){
+  const c=document.getElementById('cardsContainer');c.innerHTML='';
+  const cats=curCat==='all'?ORDER:[curCat];
+  buildTFQuestions(cats);
+  totalQ=questions.length+tfQuestions.length;
+  answered=0;score=0;wrong=0;
+  let gi=0,tfi=0;
+  cats.forEach(cat=>{
+    const cqs=questions.filter(q=>q.cat===cat);
+    if(!cqs.length)return;
+    c.appendChild(mkHdr(CATS[cat]+' — Q.1 Choose Correct Answer'));
+    cqs.forEach(q=>{
+      const i=gi++;
+      const card=document.createElement('div');
+      card.className='q-card';card.id='card-mcq-'+i;
+      card.style.animationDelay=Math.min(i*.018,.5)+'s';
+      const oh=q.opts.map((o,li)=>'<button class="opt" data-orig="'+li+'" data-letter="'+L[li]+'" onclick="checkMCQ('+i+','+li+','+q.c+')">'+o+'</button>').join('');
+      card.innerHTML='<div class="q-header"><div class="q-num">Q'+q.n+'</div><div class="cat-tag">'+CATS[q.cat]+'</div></div><div class="q-text">'+q.q+'</div><div class="opts" id="opts-mcq-'+i+'">'+oh+'</div><div class="q-feedback" id="fb-mcq-'+i+'"></div>';
+      c.appendChild(card);
+    });
+    const tfCatItems=tfQuestions.filter(t=>t.cat===cat);
+    if(tfCatItems.length){
+      c.appendChild(mkHdr(CATS[cat]+' — Q.2 True / False'));
+      tfCatItems.forEach(t=>{
+        const ti=tfi++;
+        const card=document.createElement('div');
+        card.className='q-card';card.id='card-tf-'+ti;
+        card.style.animationDelay=Math.min((gi+ti)*.018,.5)+'s';
+        const oh='<button class="opt" data-orig="1" data-letter="T" onclick="checkTF('+ti+',true,'+t.ans+')">True</button>'
+                +'<button class="opt" data-orig="0" data-letter="F" onclick="checkTF('+ti+',false,'+t.ans+')">False</button>';
+        card.innerHTML='<div class="q-header"><div class="q-num">TF'+(ti+1)+'</div><div class="cat-tag">'+t.catTitle+'</div></div><div class="q-text">'+t.stmt+'</div><div class="opts" id="opts-tf-'+ti+'">'+oh+'</div><div class="q-feedback" id="fb-tf-'+ti+'"></div>';
+        c.appendChild(card);
+      });
+    }
+  });
+  updateSticky();
+  document.getElementById('submitBtn').disabled=true;
+}
+
+function checkMCQ(qi,chosen,correct){
+  const od=document.getElementById('opts-mcq-'+qi);
+  if(od.querySelector('.correct,.wrong'))return;
+  const ok=chosen===correct;
+  Array.from(od.querySelectorAll('.opt')).forEach(b=>{
+    b.disabled=true;
+    if(+b.dataset.orig===correct)b.classList.add('correct');
+    else if(+b.dataset.orig===chosen&&!ok)b.classList.add('wrong');
+  });
+  const fb=document.getElementById('fb-mcq-'+qi);
+  fb.style.display='block';fb.className='q-feedback '+(ok?'correct':'wrong');
+  fb.textContent=(ok?'✅ Correct! ':'❌ Wrong. ')+questions[qi].exp;
+  document.getElementById('card-mcq-'+qi).classList.add(ok?'answered-correct':'answered-wrong');
+  if(ok)score++;else wrong++;
+  answered++;updateSticky();checkDone();
+}
+
+function checkTF(ti,chosen,correct){
+  const od=document.getElementById('opts-tf-'+ti);
+  if(od.querySelector('.correct,.wrong'))return;
+  const ok=chosen===correct;
+  Array.from(od.querySelectorAll('.opt')).forEach(b=>{
+    b.disabled=true;
+    const bVal=b.dataset.orig==='1';
+    if(bVal===correct)b.classList.add('correct');
+    else if(bVal===chosen&&!ok)b.classList.add('wrong');
+  });
+  const fb=document.getElementById('fb-tf-'+ti);
+  fb.style.display='block';fb.className='q-feedback '+(ok?'correct':'wrong');
+  fb.textContent=ok?'✅ Correct!':'❌ Wrong. الإجابة الصحيحة: '+(correct?'True ✅':'False ❌');
+  document.getElementById('card-tf-'+ti).classList.add(ok?'answered-correct':'answered-wrong');
+  if(ok)score++;else wrong++;
+  answered++;updateSticky();checkDone();
+}
+
+function checkDone(){
+  if(answered===totalQ){
+    document.getElementById('submitBtn').disabled=false;
+    setTimeout(()=>document.getElementById('submitBtn').scrollIntoView({behavior:'smooth',block:'center'}),400);
+  }
+}
+
+function updateSticky(){
+  const t=totalQ||questions.length,pct=answered>0?Math.round(score/answered*100):0;
+  document.getElementById('sNum').textContent=answered+'/'+t+' أجبت';
+  document.getElementById('sC').textContent='✅ '+score;
+  document.getElementById('sW').textContent='❌ '+wrong;
+  document.getElementById('sP').textContent='📊 '+pct+'%';
+  document.getElementById('sFill').style.width=(t>0?Math.round(answered/t*100):0)+'%';
+}
+
+function showResults(){
+  const t=totalQ,pct=Math.round(score/t*100);
+  document.getElementById('rScore').textContent=score;
+  document.getElementById('rTotal').textContent=t;
+  document.getElementById('rC').textContent=score;
+  document.getElementById('rW').textContent=wrong;
+  document.getElementById('rP').textContent=pct+'%';
+  setTimeout(()=>{document.getElementById('ringFg').style.strokeDashoffset=402-(402*pct/100);},100);
+  document.getElementById('rMsg').textContent=pct>=90?'🌟 Excellent! أنت متقن!':pct>=75?'👏 Very Good! مجهود رائع!':pct>=60?'👍 Good! راجع الغلط!':'📚 تحتاج مراجعة — إنت قادر!';
+  const rev=document.getElementById('reviewDiv');rev.innerHTML='<h3>📋 مراجعة الإجابات الغلط</h3>';
+  let hw=false;
+  questions.forEach((q,i)=>{
+    const card=document.getElementById('card-mcq-'+i);
+    if(card&&card.classList.contains('answered-wrong')){
+      hw=true;
+      rev.innerHTML+='<div class="rev-item wrong"><div class="rt">❌ Q'+q.n+': '+q.q+'</div><div>✅ الإجابة الصحيحة: <strong>'+q.opts[q.c]+'</strong></div><div class="exp">'+q.exp+'</div></div>';
+    }
+  });
+  tfQuestions.forEach((t,ti)=>{
+    const card=document.getElementById('card-tf-'+ti);
+    if(card&&card.classList.contains('answered-wrong')){
+      hw=true;
+      rev.innerHTML+='<div class="rev-item wrong"><div class="rt">❌ T/F: '+t.stmt+'</div><div>✅ الإجابة الصحيحة: <strong>'+(t.ans?'True ✅':'False ❌')+'</strong></div></div>';
+    }
+  });
+  if(!hw)rev.innerHTML='<p style="color:#10b981;text-align:center;padding:24px;font-size:1.1em;">🎉 كل إجاباتك صح! ممتاز!</p>';
+  document.getElementById('resultsBox').style.display='block';
+  document.getElementById('resultsBox').scrollIntoView({behavior:'smooth'});
+}
+
+function goHome(){
+  document.getElementById('quizWrapper').style.display='none';
+  document.getElementById('stickyBar').style.display='none';
+  document.getElementById('startScreen').style.display='block';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+window.onload=()=>{
+  let tfTotal=0;
+  ORDER.forEach(cat=>{if(TF[cat])tfTotal+=TF[cat].rows.length;});
+  document.getElementById('qCount').textContent=ALL.length+' MCQ + '+tfTotal+' T/F';
+};
+</script>
+</body>
+</html>
